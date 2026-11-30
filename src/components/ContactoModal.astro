@@ -1,0 +1,47 @@
+<dialog id="contacto_modal" class="modal modal-bottom sm:modal-middle backdrop-blur-md bg-black/60">
+  <div class="modal-box bg-base-200 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl relative max-w-xl">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-6 top-6 text-white/60 hover:text-white hover:bg-white/10">✕</button>
+    </form>
+
+    <div class="space-y-6">
+      <div>
+        <span class="text-xs font-mono tracking-widest text-primary uppercase font-bold">CONTACTO</span>
+        <h3 class="text-3xl sm:text-4xl font-black tracking-tighter uppercase mt-2">CONÉCTATE CON NOSOTROS</h3>
+        <p class="text-white/60 text-sm font-light mt-1">Envíanos tu solicitud, propuesta publicitaria o mensaje directo.</p>
+      </div>
+
+      <form class="space-y-4" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.'); document.getElementById('contacto_modal').close();">
+        <div class="space-y-1">
+          <label class="text-xs font-mono uppercase text-white/70">Nombre / Marca</label>
+          <input type="text" required placeholder="Ej. Alex Syntek" class="input input-bordered w-full bg-base-300 border-white/10 focus:border-primary rounded-2xl" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-mono uppercase text-white/70">WhatsApp</label>
+            <input type="tel" required placeholder="+34 600 000 000" class="input input-bordered w-full bg-base-300 border-white/10 focus:border-primary rounded-2xl" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-mono uppercase text-white/70">Email</label>
+            <input type="email" required placeholder="correo@ejemplo.com" class="input input-bordered w-full bg-base-300 border-white/10 focus:border-primary rounded-2xl" />
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-mono uppercase text-white/70">Mensaje o Solicitud</label>
+          <textarea rows="4" required placeholder="Cuéntanos sobre tu propuesta, patrocinio o mensaje..." class="textarea textarea-bordered w-full bg-base-300 border-white/10 focus:border-primary rounded-2xl"></textarea>
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="btn btn-primary w-full rounded-2xl font-black tracking-tight text-base-100 shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform">
+            ENVIAR SOLICITUD
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog>
