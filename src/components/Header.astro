@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logotipo-dtr.png";
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-2xl bg-base-100/80 border-b border-white/10 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 group">
+      <div class="bg-primary/10 p-2 rounded-xl border border-primary/20 group-hover:bg-primary/20 transition-all duration-300">
+        <Image src={logo} alt="DeTodosRadio Logo" class="h-14 w-auto object-contain" />
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs font-mono tracking-widest text-primary uppercase font-bold">Online 24/7</span>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 font-mono text-md tracking-tight text-white/80">
+      <a href="#player" class="hover:text-primary transition-colors">EN VIVO</a>
+      <a href="#schedule" class="hover:text-primary transition-colors">PROGRAMACIÓN</a>
+      <a href="#ads" class="hover:text-primary transition-colors">ANÚNCIATE</a>
+      <a href="#contact" class="hover:text-primary transition-colors">CONTACTO</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+
+      <a href="#player" class="btn btn-primary btn-sm font-bold tracking-tight rounded-xl shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+        ESCUCHAR AHORA
+      </a>
+    </div>
+  </div>
+</header>
