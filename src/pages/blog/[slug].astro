@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ContactoModal from '../../components/ContactoModal.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} - DeTodosRadio Blog`}>
+  <Header />
+  
+  <main class="py-24 px-6 bg-base-100 relative overflow-hidden">
+    <!-- Glowing backdrop accents -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <article class="max-w-4xl mx-auto relative z-10 space-y-12">
+      <!-- Header info -->
+      <div class="space-y-6 text-center max-w-3xl mx-auto">
+        <div class="flex items-center justify-center gap-3">
+          <span class="badge badge-primary font-mono text-xs uppercase font-bold">{post.data.category}</span>
+          <span class="text-white/40">•</span>
+          <span class="font-mono text-xs text-white/60">{post.data.date}</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase leading-tight">
+          {post.data.title}
+        </h1>
+
+        <div class="flex items-center justify-center gap-2 font-mono text-sm text-white/70">
+          <span>Por <strong class="text-white">{post.data.author}</strong></span>
+        </div>
+      </div>
+
+      <!-- Featured Image -->
+      <div class="relative w-full h-[400px] sm:h-[500px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-base-200">
+        <img src={post.data.image} alt={post.data.title} class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Markdown Content Body -->
+      <div class="card bg-base-200/50 backdrop-blur-2xl border border-white/10 p-8 sm:p-16 rounded-3xl shadow-xl prose prose-invert prose-primary max-w-none font-light leading-relaxed">
+        <Content />
+      </div>
+
+      <!-- Back to Home -->
+      <div class="pt-8 text-center">
+        <a href="/#blog" class="btn btn-outline border-white/20 hover:border-primary hover:bg-primary/10 hover:text-primary rounded-2xl font-mono">
+          ← VOLVER AL INICIO Y NOTICIAS
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+  <ContactoModal />
+</Layout>

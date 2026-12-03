@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+const posts = await getCollection('blog');
+---
+
+<section id="blog" class="py-24 px-6 bg-base-100 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div class="space-y-4">
+        <span class="text-xs font-mono tracking-widest text-primary uppercase font-bold">NOTICIAS & CULTURA CLUB</span>
+        <h2 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase">BLOG & ARTÍCULOS</h2>
+      </div>
+      <p class="text-white/60 font-light max-w-md">
+        Profundiza en la cultura de la música electrónica, entrevistas exclusivas a DJs y novedades tecnológicas de nuestros estudios.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {posts.map((post) => (
+        <article class="card bg-base-200 border border-white/10 rounded-3xl overflow-hidden hover:border-primary/50 hover:-translate-y-2 transition-all duration-500 group flex flex-col">
+          <div class="relative h-60 w-full overflow-hidden bg-base-300">
+            <img 
+              src={post.data.image} 
+              alt={post.data.title}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100" 
+            />
+            <div class="absolute top-4 left-4">
+              <span class="badge badge-primary font-mono text-xs uppercase font-bold shadow-lg">{post.data.category}</span>
+            </div>
+          </div>
+
+          <div class="p-8 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 font-mono text-xs text-white/50 mb-3">
+                <span>{post.data.date}</span>
+                <span>•</span>
+                <span>{post.data.author}</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-tight group-hover:text-primary transition-colors line-clamp-2">
+                {post.data.title}
+              </h3>
+            </div>
+
+            <div class="pt-4 border-t border-white/5">
+              <a href={`/blog/${post.id}`} class="inline-flex items-center gap-2 font-mono text-xs text-primary font-bold group-hover:translate-x-1 transition-transform">
+                LEER ARTÍCULO <span>→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
